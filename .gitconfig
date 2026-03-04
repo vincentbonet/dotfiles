@@ -1,0 +1,8 @@
+[user]
+	name = vincentbonet
+	email = q7zv3x1w8aix@gmail.com
+[core]
+	editor = nnvim
+	autocrlf = input
+[merge]
+	conflictstyle = diff3
