@@ -1,0 +1,359 @@
+@define-color bg          #0c0c0c;
+@define-color bg-border   #191919;
+@define-color bg-hover    #141414;
+@define-color fg-dim      #2e2e2e;
+@define-color fg-muted    #444444;
+@define-color fg-subtle   #555555;
+@define-color fg-mid      #777777;
+@define-color fg-bright   #aaaaaa;
+@define-color fg-full     #e8e8e8;
+@define-color accent-red  #cc3333;
+@define-color accent-dim  #3a3a3a;
+
+* {
+    font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", monospace;
+    font-size: 12.5px;
+    font-weight: 400;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+}
+
+window#waybar {
+    background: @bg;
+    color: @fg-subtle;
+    border-bottom: 1px solid @bg-border;
+}
+
+window#waybar.hidden {
+    opacity: 0;
+}
+
+button {
+    box-shadow: none;
+    background: transparent;
+    border: none;
+    outline: none;
+}
+
+button:hover {
+    background: transparent;
+    box-shadow: none;
+}
+
+#custom-launcher {
+    color: @fg-full;
+    font-size: 15px;
+    padding: 0 14px 0 10px;
+    margin-right: 4px;
+    border-right: 1px solid @bg-border;
+    transition: color 0.15s ease, background 0.15s ease;
+}
+
+#custom-launcher:hover {
+    color: @fg-bright;
+    background: @bg-hover;
+}
+
+#workspaces {
+    padding: 0 6px;
+}
+
+#workspaces button {
+    color: @fg-dim;
+    background: transparent;
+    padding: 0 8px;
+    margin: 0 1px;
+    transition: color 0.1s ease;
+    font-size: 12px;
+    letter-spacing: 0.02em;
+}
+
+#workspaces button:hover {
+    color: @fg-muted;
+    background: transparent;
+    box-shadow: none;
+}
+
+#workspaces button.active {
+    color: @fg-full;
+    font-weight: 700;
+}
+
+#workspaces button.occupied {
+    color: @fg-muted;
+}
+
+#workspaces button.urgent {
+    color: @accent-red;
+    animation: urgent-pulse 1s ease infinite;
+}
+
+#workspaces button.special {
+    color: @fg-muted;
+    font-style: italic;
+}
+
+#window {
+    color: @fg-muted;
+    padding: 0 12px;
+    font-size: 11.5px;
+    font-style: italic;
+    letter-spacing: 0.01em;
+}
+
+#clock {
+    color: @fg-full;
+    font-weight: 600;
+    font-size: 13px;
+    padding: 0 16px;
+    letter-spacing: 0.04em;
+    transition: color 0.15s ease;
+}
+
+#clock:hover {
+    color: @fg-bright;
+}
+
+#custom-sep {
+    color: @bg-border;
+    padding: 0 5px;
+    font-size: 14px;
+}
+
+#idle_inhibitor,
+#custom-recording,
+#custom-weather,
+#wireplumber,
+#pulseaudio,
+#backlight,
+#bluetooth,
+#battery,
+#network,
+#cpu,
+#temperature,
+#memory,
+#disk,
+#tray {
+    padding: 0 7px;
+    color: @fg-subtle;
+    transition: color 0.12s ease;
+}
+
+#idle_inhibitor:hover,
+#custom-weather:hover,
+#wireplumber:hover,
+#pulseaudio:hover,
+#backlight:hover,
+#bluetooth:hover,
+#battery:hover,
+#network:hover,
+#cpu:hover,
+#temperature:hover,
+#memory:hover,
+#disk:hover {
+    color: @fg-bright;
+}
+
+#idle_inhibitor {
+    color: @fg-dim;
+    font-size: 13px;
+    padding: 0 8px 0 4px;
+}
+
+#idle_inhibitor.activated {
+    color: @fg-bright;
+}
+
+#custom-recording {
+    color: @accent-red;
+    font-size: 12px;
+    padding: 0 5px;
+    animation: blink 1.5s steps(1) infinite;
+}
+
+#custom-weather {
+    color: @fg-muted;
+    font-size: 12px;
+}
+
+#wireplumber,
+#pulseaudio {
+    color: @fg-subtle;
+}
+
+#wireplumber.muted,
+#pulseaudio.muted {
+    color: @fg-dim;
+}
+
+#backlight {
+    color: @accent-dim;
+}
+
+#bluetooth {
+    color: @fg-dim;
+}
+
+#bluetooth.connected {
+    color: @fg-mid;
+}
+
+#bluetooth.disabled,
+#bluetooth.off {
+    color: @fg-dim;
+    opacity: 0.4;
+}
+
+#battery.charging {
+    color: @fg-mid;
+}
+
+#battery.plugged {
+    color: @fg-subtle;
+}
+
+#battery.good {
+    color: @fg-subtle;
+}
+
+#battery.full {
+    color: @fg-subtle;
+}
+
+#battery.warning {
+    color: @fg-bright;
+}
+
+#battery.critical:not(.charging) {
+    color: @accent-red;
+    animation: blink 1.2s steps(1) infinite;
+}
+
+#battery.unknown {
+    opacity: 0;
+    min-width: 0;
+    padding: 0;
+}
+
+#network.wifi {
+    color: @fg-subtle;
+}
+
+#network.ethernet {
+    color: @fg-subtle;
+}
+
+#network.disconnected {
+    color: @fg-dim;
+}
+
+#network.linked {
+    color: @fg-dim;
+}
+
+#cpu {
+    color: @fg-subtle;
+}
+
+#cpu.warning {
+    color: @fg-bright;
+}
+
+#cpu.critical {
+    color: @accent-red;
+}
+
+#temperature {
+    color: @fg-dim;
+    padding-left: 2px;
+    padding-right: 10px;
+}
+
+#temperature.warning {
+    color: @fg-mid;
+}
+
+#temperature.critical {
+    color: @accent-red;
+    animation: blink 1s steps(1) infinite;
+}
+
+#memory {
+    color: @fg-subtle;
+}
+
+#memory.warning {
+    color: @fg-bright;
+}
+
+#memory.critical {
+    color: @accent-red;
+}
+
+#disk {
+    color: @fg-dim;
+}
+
+#disk.warning {
+    color: @fg-mid;
+}
+
+#disk.critical {
+    color: @accent-red;
+}
+
+#tray {
+    padding: 0 10px 0 8px;
+    border-left: 1px solid @bg-border;
+    margin-left: 4px;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+    opacity: 0.5;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    color: @accent-red;
+}
+
+#custom-power {
+    color: @fg-dim;
+    font-size: 13px;
+    padding: 0 10px 0 8px;
+    margin-left: 2px;
+    border-left: 1px solid @bg-border;
+    transition: color 0.15s ease;
+}
+
+#custom-power:hover {
+    color: @accent-red;
+}
+
+@keyframes urgent-pulse {
+    0%   { opacity: 1; }
+    50%  { opacity: 0.4; }
+    100% { opacity: 1; }
+}
+
+@keyframes blink {
+    50% { opacity: 0.35; }
+}
+
+tooltip {
+    background: #0f0f0f;
+    border: 1px solid #202020;
+    border-radius: 0;
+    color: @fg-bright;
+    font-size: 12px;
+    padding: 4px;
+}
+
+tooltip label {
+    color: @fg-bright;
+    padding: 2px 4px;
+}
